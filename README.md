@@ -10,20 +10,50 @@ A Svelte 5 port of [materia-ui](https://github.com/bruceblay/materia-ui), a UI c
 npm install @sveltecraft/materia-ui
 ```
 
-## Usage
+Requires Svelte 5.33 or later.
+
+## Usage with SvelteKit
+
+Import the stylesheet once in your root layout and wrap the app in `SoundProvider` so components can play their menu sounds.
+
+`src/routes/+layout.svelte`
 
 ```svelte
-<script>
+<script lang="ts">
 	import '@sveltecraft/materia-ui/styles.css';
-	import { SoundProvider, Window, Button } from '@sveltecraft/materia-ui';
+	import { SoundProvider } from '@sveltecraft/materia-ui';
+
+	let { children } = $props();
 </script>
 
 <SoundProvider defaultEnabled>
-	<Window>
-		<Button>New Game</Button>
-	</Window>
+	{@render children()}
 </SoundProvider>
 ```
+
+Then use the components in any page.
+
+`src/routes/+page.svelte`
+
+```svelte
+<script lang="ts">
+	import { Button, Command, CommandItem, Window } from '@sveltecraft/materia-ui';
+
+	let selected = $state<string | null>('item');
+</script>
+
+<Window compact>
+	<Command aria-label="Main menu" bind:value={selected}>
+		<CommandItem value="item">Item</CommandItem>
+		<CommandItem value="magic">Magic</CommandItem>
+		<CommandItem value="materia">Materia</CommandItem>
+	</Command>
+</Window>
+
+<Button>New Game</Button>
+```
+
+To switch the window colors, add `data-mako-theme` to the `<html>` tag in `src/app.html` with one of `mako`, `crimson`, `amethyst`, `midnight`, or `gold`. Leave it out for the classic blue.
 
 ## Development
 
