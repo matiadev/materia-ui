@@ -1,0 +1,37 @@
+.mako-dialog-backdrop {
+	position: fixed;
+	inset: 0;
+	background: rgb(0 0 0 / 0.6);
+	z-index: 40;
+}
+
+.mako-dialog-content {
+	position: fixed;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 50;
+	min-width: 320px;
+	max-width: min(560px, calc(100vw - 32px));
+	transition:
+		opacity 100ms var(--mako-ease),
+		transform 100ms var(--mako-ease);
+
+	&[data-starting-style],
+	&[data-ending-style] {
+		opacity: 0;
+		transform: translate(-50%, -50%) scale(0.96);
+	}
+}
+
+.mako-dialog-title {
+	margin: 0 0 6px;
+	font-size: 1em;
+	font-weight: 400;
+	color: var(--mako-ink-label);
+}
+
+.mako-dialog-body {
+	margin: 0 0 10px;
+	white-space: pre-wrap;
+}

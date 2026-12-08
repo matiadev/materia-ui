@@ -1,0 +1,119 @@
+@font-face {
+	font-family: 'Reactor7 Fallback';
+	src: local('Menlo'), local('Consolas'), local('Courier New');
+	size-adjust: 62%;
+	ascent-override: 112%;
+	descent-override: 24%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'Reactor7';
+	src: url('./fonts/Reactor7.woff') format('woff');
+	font-weight: 400;
+	font-style: normal;
+	font-display: block;
+}
+
+@font-face {
+	font-family: 'Mako Pixel';
+	src: url('./fonts/silkscreen-700.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: block;
+}
+
+@font-face {
+	font-family: 'Mako Num';
+	src: url('./fonts/press-start-2p-400.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: block;
+}
+
+:root {
+	--mako-ground: #000000;
+	--mako-win-tl: #0000b0;
+	--mako-win-tr: #000080;
+	--mako-win-bl: #000050;
+	--mako-win-br: #000020;
+
+	--mako-border-outer: #101016;
+	--mako-border-slope: #7e808a;
+	--mako-border-light: #eceef2;
+	--mako-border-mid: #989aa8;
+	--mako-border-inner: #44466c;
+	--mako-border-shadow: #181a48;
+	--mako-radius: 6px;
+
+	--mako-font: 'Reactor7', 'Reactor7 Fallback', monospace;
+	--mako-font-pixel: 'Mako Pixel', 'Silkscreen', monospace;
+	--mako-font-num: 'Mako Num', 'Press Start 2P', monospace;
+	--mako-font-size: 32px;
+	--mako-line-height: 0.92;
+	--mako-text-shadow: 2px 2px 0 #000000;
+
+	--mako-ink: #f0f0f4;
+	--mako-ink-label: #38c8e8;
+	--mako-ink-label-hi: #7cf4ff;
+	--mako-ink-muted: #72748c;
+	--mako-ink-yellow: #f0e442;
+	--mako-ink-red: #e83838;
+	--mako-ink-green: #5ce46c;
+
+	--mako-track: #44444c;
+	--mako-track-dark: #1c1e38;
+	--mako-hp-start: #2444dc;
+	--mako-hp-mid: #6088f4;
+	--mako-hp-end: #c4ccff;
+	--mako-mp-start: #20cc7c;
+	--mako-mp-mid: #5cecb0;
+	--mako-mp-end: #b8fcf4;
+
+	--mako-cursor-url: url('./sprites/hand.png');
+	--mako-orb-magic-url: url('./sprites/orb-magic.png');
+	--mako-orb-support-url: url('./sprites/orb-support.png');
+	--mako-orb-command-url: url('./sprites/orb-command.png');
+	--mako-orb-independent-url: url('./sprites/orb-independent.png');
+	--mako-orb-summon-url: url('./sprites/orb-summon.png');
+	--mako-slot-single-url: url('./sprites/slot-single.png');
+	--mako-slot-linked-url: url('./sprites/slot-linked.png');
+	--mako-slider-thumb-url: url('./sprites/slider-thumb.png');
+
+	--mako-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root[data-mako-theme='mako'] {
+	--mako-win-tl: #007458;
+	--mako-win-tr: #005442;
+	--mako-win-bl: #003428;
+	--mako-win-br: #001812;
+}
+
+:root[data-mako-theme='crimson'] {
+	--mako-win-tl: #941628;
+	--mako-win-tr: #6e1020;
+	--mako-win-bl: #440814;
+	--mako-win-br: #20040a;
+}
+
+:root[data-mako-theme='amethyst'] {
+	--mako-win-tl: #5c1c94;
+	--mako-win-tr: #421270;
+	--mako-win-bl: #280a48;
+	--mako-win-br: #120424;
+}
+
+:root[data-mako-theme='midnight'] {
+	--mako-win-tl: #242636;
+	--mako-win-tr: #181a26;
+	--mako-win-bl: #10121c;
+	--mako-win-br: #06070c;
+}
+
+:root[data-mako-theme='gold'] {
+	--mako-win-tl: #8a6410;
+	--mako-win-tr: #684a0c;
+	--mako-win-bl: #402c06;
+	--mako-win-br: #1e1402;
+}

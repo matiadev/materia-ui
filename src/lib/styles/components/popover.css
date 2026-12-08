@@ -1,0 +1,27 @@
+.mako-popover-content {
+	z-index: 55;
+	min-width: 240px;
+	max-width: 380px;
+	padding: 12px 16px;
+	outline: none;
+	transition:
+		opacity 100ms var(--mako-ease),
+		transform 100ms var(--mako-ease);
+
+	&[data-starting-style],
+	&[data-ending-style] {
+		opacity: 0;
+		transform: scale(0.97);
+	}
+}
+
+.mako-popover-title {
+	margin: 0 0 4px;
+	font-size: 1em;
+	font-weight: 400;
+	color: var(--mako-ink-label);
+}
+
+.mako-popover-desc {
+	margin: 0 0 10px;
+}

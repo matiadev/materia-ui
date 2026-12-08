@@ -1,0 +1,19 @@
+.mako-scroll {
+	overflow-y: auto;
+	scrollbar-color: #a8a8b4 #262652;
+	scrollbar-width: thin;
+
+	&::-webkit-scrollbar {
+		width: 11px;
+	}
+
+	&::-webkit-scrollbar-track {
+		background: #24244e;
+		border-left: 1px solid #3c3e68;
+	}
+
+	&::-webkit-scrollbar-thumb {
+		background: linear-gradient(to right, #e2e4ec, #8c8e9e);
+		border: 1px solid #f0f2f8;
+	}
+}

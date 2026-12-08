@@ -1,0 +1,13 @@
+.mako-button--destructive {
+	color: var(--mako-ink-red);
+}
+
+.mako-button--sm {
+	font-size: 24px;
+	padding: 2px 10px 2px 18px;
+}
+
+.mako-button--lg {
+	font-size: 36px;
+	padding: 6px 20px 6px 24px;
+}

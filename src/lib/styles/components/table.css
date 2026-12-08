@@ -1,0 +1,29 @@
+.mako-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-family: var(--mako-font);
+	font-size: var(--mako-font-size);
+	line-height: var(--mako-line-height);
+	color: var(--mako-ink);
+	text-shadow: var(--mako-text-shadow);
+
+	& th {
+		text-align: left;
+		font-weight: 400;
+		color: var(--mako-ink-label);
+		padding: 4px 10px 8px;
+		border-bottom: 2px solid var(--mako-border-light);
+	}
+
+	& td {
+		padding: 5px 10px;
+	}
+
+	& tbody tr:hover {
+		background: rgb(255 255 255 / 0.06);
+	}
+}
+
+.mako-table-num {
+	text-align: right;
+}

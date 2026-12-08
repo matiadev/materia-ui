@@ -1,0 +1,31 @@
+.mako-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	white-space: nowrap;
+	flex-shrink: 0;
+	padding: 2px 10px;
+	font-family: var(--mako-font);
+	font-size: 0.85em;
+	line-height: 1;
+	color: var(--mako-ink);
+	text-shadow: var(--mako-text-shadow);
+	background: linear-gradient(153deg, var(--mako-win-tl) 0%, var(--mako-win-br) 100%);
+	border: 2px solid var(--mako-border-light);
+	border-radius: 4px;
+	box-shadow:
+		inset 0 0 0 1px var(--mako-border-inner),
+		0 0 0 1px var(--mako-border-outer);
+}
+
+.mako-badge--cyan {
+	color: var(--mako-ink-label);
+}
+
+.mako-badge--yellow {
+	color: var(--mako-ink-yellow);
+}
+
+.mako-badge--destructive {
+	color: var(--mako-ink-red);
+}

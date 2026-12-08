@@ -1,0 +1,45 @@
+.mako-menubar {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+}
+
+.mako-menubar-trigger {
+	position: relative;
+	padding: 2px 12px 2px 24px;
+	background: transparent;
+	border: 0;
+	font: inherit;
+	color: var(--mako-ink);
+	text-shadow: inherit;
+	cursor: pointer;
+	outline: none;
+
+	&::before {
+		content: '';
+		position: absolute;
+		left: -16px;
+		top: 50%;
+		width: 38px;
+		height: 24px;
+		margin-top: -12px;
+		background-image: var(--mako-cursor-url);
+		background-repeat: no-repeat;
+		background-size: contain;
+		image-rendering: pixelated;
+		filter: drop-shadow(2px 3px 1px rgb(0 0 0 / 0.85));
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	&:hover::before,
+	&:focus-visible::before,
+	&[data-open]::before {
+		opacity: 1;
+	}
+
+	&[data-open] {
+		color: var(--mako-ink-label);
+	}
+}

@@ -1,0 +1,19 @@
+@media (prefers-reduced-motion: reduce) {
+	.mako-dialog-content,
+	.mako-popover-content,
+	.mako-toast,
+	.mako-tooltip-content,
+	.mako-accordion-caret,
+	.mako-hover-content,
+	.mako-chart-bar {
+		transition: none;
+	}
+	.mako-skeleton,
+	.mako-spinner-dot,
+	.mako-otp-slot[data-active]:empty::after,
+	.mako-gauge-fill--limit[data-full='true'],
+	.mako-chart-fill--limit[data-full='true'],
+	.mako-limit-text > span {
+		animation: none;
+	}
+}

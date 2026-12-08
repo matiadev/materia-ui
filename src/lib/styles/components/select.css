@@ -1,0 +1,97 @@
+.mako-select-trigger {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	min-width: 190px;
+	padding: 5px 12px;
+	font-family: var(--mako-font);
+	font-size: var(--mako-font-size);
+	line-height: var(--mako-line-height);
+	color: var(--mako-ink);
+	text-shadow: var(--mako-text-shadow);
+	-webkit-font-smoothing: none;
+	background:
+		radial-gradient(ellipse 95% 95% at 0% 0%, var(--mako-win-tl) 0%, transparent 74%),
+		radial-gradient(ellipse 95% 95% at 100% 0%, var(--mako-win-tr) 0%, transparent 74%),
+		radial-gradient(ellipse 95% 95% at 0% 100%, var(--mako-win-bl) 0%, transparent 74%),
+		radial-gradient(ellipse 95% 95% at 100% 100%, var(--mako-win-br) 0%, transparent 74%),
+		linear-gradient(135deg, var(--mako-win-tl), var(--mako-win-br));
+	background-clip: border-box;
+	border: 2px solid var(--mako-border-light);
+	border-radius: var(--mako-radius);
+	box-shadow:
+		inset 0 0 0 1px var(--mako-border-mid),
+		inset 0 0 0 2px var(--mako-border-inner),
+		0 0 0 1px var(--mako-border-slope),
+		0 0 0 2px var(--mako-border-outer);
+	cursor: pointer;
+	outline: none;
+
+	&:focus-visible {
+		outline: 1px solid var(--mako-ink-label);
+		outline-offset: 3px;
+	}
+}
+
+.mako-select-caret {
+	color: var(--mako-ink-label);
+	flex-shrink: 0;
+	filter: drop-shadow(2px 2px 0 #000000);
+}
+
+.mako-select-content {
+	z-index: 60;
+	min-width: var(--anchor-width, 190px);
+	padding: 6px 14px;
+	overflow: visible;
+	outline: none;
+
+	&:has(.mako-select-item[data-highlighted])
+		.mako-select-item[data-selected]:not([data-highlighted])::before {
+		opacity: 0;
+	}
+}
+
+.mako-select-item {
+	position: relative;
+	display: flex;
+	align-items: center;
+	padding: 1px 8px 1px 16px;
+	color: var(--mako-ink);
+	cursor: pointer;
+	user-select: none;
+	outline: none;
+
+	&::before {
+		content: '';
+		position: absolute;
+		left: -36px;
+		top: 50%;
+		width: 44px;
+		height: 28px;
+		margin-top: -13px;
+		background-image: var(--mako-cursor-url);
+		background-repeat: no-repeat;
+		background-size: contain;
+		image-rendering: pixelated;
+		filter: drop-shadow(2px 3px 1px rgb(0 0 0 / 0.85));
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	&[data-highlighted]::before,
+	&[data-selected]::before {
+		opacity: 1;
+	}
+
+	&[data-highlighted] {
+		background: rgb(255 255 255 / 0.08);
+	}
+
+	&[data-disabled] {
+		color: var(--mako-ink-muted);
+		cursor: not-allowed;
+	}
+}

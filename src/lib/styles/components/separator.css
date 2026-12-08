@@ -1,0 +1,49 @@
+.mako-separator {
+	flex-shrink: 0;
+
+	&[data-orientation='horizontal'],
+	&:not([data-orientation='vertical']) {
+		width: 100%;
+		height: 10px;
+		background: linear-gradient(
+			to bottom,
+			#181a48 0%,
+			#44466c 10%,
+			#eceef2 20%,
+			#eceef2 36%,
+			#101016 44%,
+			#101016 56%,
+			#eceef2 64%,
+			#eceef2 80%,
+			#44466c 90%,
+			#181a48 100%
+		);
+	}
+
+	&[data-orientation='vertical'] {
+		width: 8px;
+		align-self: stretch;
+		background: linear-gradient(
+			to right,
+			#181a48 0%,
+			#44466c 14%,
+			#eceef2 30%,
+			#101016 50%,
+			#eceef2 70%,
+			#44466c 86%,
+			#181a48 100%
+		);
+	}
+}
+
+.mako-window > .mako-separator[data-orientation='horizontal'],
+.mako-window > .mako-separator:not([data-orientation='vertical']) {
+	margin-inline: -14px;
+	width: calc(100% + 28px);
+}
+
+.mako-window--compact > .mako-separator[data-orientation='horizontal'],
+.mako-window--compact > .mako-separator:not([data-orientation='vertical']) {
+	margin-inline: -10px;
+	width: calc(100% + 20px);
+}

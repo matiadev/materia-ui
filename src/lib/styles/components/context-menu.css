@@ -1,0 +1,17 @@
+.mako-context-trigger {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 140px;
+	padding: 20px;
+	border: 2px dashed #6462c4;
+	color: var(--mako-ink-muted);
+	user-select: none;
+	cursor: context-menu;
+	outline: none;
+
+	&:focus-visible {
+		border-color: var(--mako-ink-label);
+		color: var(--mako-ink);
+	}
+}

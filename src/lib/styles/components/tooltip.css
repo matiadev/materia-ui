@@ -1,0 +1,13 @@
+.mako-tooltip-content {
+	z-index: 70;
+	padding: 4px 12px;
+	max-width: 320px;
+	font-size: 26px;
+	pointer-events: none;
+	transition: opacity 100ms var(--mako-ease);
+
+	&[data-starting-style],
+	&[data-ending-style] {
+		opacity: 0;
+	}
+}

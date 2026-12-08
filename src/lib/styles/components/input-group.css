@@ -1,0 +1,17 @@
+.mako-input-group {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	width: 100%;
+
+	& > .mako-input {
+		flex: 1;
+		min-width: 0;
+	}
+}
+
+.mako-input-addon {
+	color: var(--mako-ink-label);
+	flex-shrink: 0;
+	user-select: none;
+}

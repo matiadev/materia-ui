@@ -1,0 +1,110 @@
+.mako-calendar {
+	width: min(344px, 100%);
+	min-width: 280px;
+	padding: 10px 14px 12px;
+	display: grid;
+	gap: 10px;
+}
+
+.mako-calendar-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.mako-calendar-month {
+	font-family: var(--mako-font);
+	font-size: 1em;
+	font-weight: 400;
+	color: var(--mako-ink-label);
+	text-shadow: var(--mako-text-shadow);
+}
+
+.mako-calendar-nav {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 28px;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	color: var(--mako-ink);
+	cursor: pointer;
+	outline: none;
+
+	&:hover,
+	&:focus-visible {
+		color: var(--mako-ink-label);
+		background: rgb(255 255 255 / 0.08);
+	}
+}
+
+.mako-calendar-weekdays {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 2px;
+	text-align: center;
+	padding-bottom: 4px;
+	border-bottom: 2px solid #2c3880;
+}
+
+.mako-calendar-weekday {
+	font-family: var(--mako-font-label);
+	font-size: 11px;
+	color: var(--mako-ink-label);
+	text-shadow: 2px 2px 0 #000000;
+	user-select: none;
+}
+
+.mako-calendar-grid {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 3px;
+}
+
+.mako-calendar-day {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 32px;
+	padding: 0;
+	background: transparent;
+	border: 2px solid transparent;
+	font-family: var(--mako-font);
+	font-size: 0.9em;
+	line-height: 1;
+	color: var(--mako-ink);
+	text-shadow: 2px 2px 0 #000000;
+	cursor: pointer;
+	outline: none;
+
+	&:hover:not(:disabled),
+	&:focus-visible {
+		background: rgb(255 255 255 / 0.12);
+		border-color: #8894d8;
+	}
+
+	&[data-outside] {
+		color: var(--mako-ink-muted);
+		opacity: 0.42;
+	}
+
+	&[data-today] {
+		border-bottom-color: var(--mako-ink-label);
+	}
+
+	&[data-selected] {
+		background: rgb(88 184 255 / 0.24);
+		border-color: var(--mako-border-light);
+		color: var(--mako-ink);
+	}
+
+	&:disabled {
+		color: var(--mako-ink-muted);
+		opacity: 0.3;
+		cursor: not-allowed;
+	}
+}

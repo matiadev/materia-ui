@@ -1,0 +1,36 @@
+.mako-breadcrumb-list {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mako-breadcrumb-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.mako-breadcrumb-link {
+	color: var(--mako-ink-muted);
+	text-decoration: none;
+	cursor: pointer;
+
+	&:hover,
+	&:focus-visible {
+		color: var(--mako-ink);
+		outline: none;
+	}
+}
+
+.mako-breadcrumb-page {
+	color: var(--mako-ink);
+}
+
+.mako-breadcrumb-sep {
+	color: var(--mako-ink);
+	user-select: none;
+}

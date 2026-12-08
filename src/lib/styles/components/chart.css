@@ -1,0 +1,132 @@
+.mako-chart {
+	display: grid;
+	gap: 12px;
+	width: 100%;
+}
+
+.mako-chart-title {
+	margin: 0;
+	font-size: 1em;
+	font-weight: 400;
+	color: var(--mako-ink-label);
+}
+
+.mako-chart-frame {
+	display: grid;
+	grid-template-columns: 44px 1fr;
+	gap: 10px;
+	align-items: stretch;
+}
+
+.mako-chart-yaxis {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: flex-end;
+	padding-bottom: 34px;
+	font-family: var(--mako-font);
+	font-size: 0.78em;
+	line-height: 1;
+	color: var(--mako-ink-muted);
+	text-shadow: 2px 2px 0 #000000;
+	user-select: none;
+}
+
+.mako-chart-plot {
+	display: grid;
+	gap: 8px;
+}
+
+.mako-chart-area {
+	position: relative;
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr);
+	gap: 14px;
+	align-items: stretch;
+	padding: 20px 10px 0;
+	border-left: 2px solid #7e8cc8;
+	border-bottom: 2px solid #bcc0cc;
+	background-image: linear-gradient(to bottom, rgb(140 164 255 / 0.22) 1px, transparent 1px);
+	background-size: 100% 50%;
+}
+
+.mako-chart-col {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+	min-width: 0;
+	min-height: 0;
+}
+
+.mako-chart-value {
+	font-family: var(--mako-font);
+	font-size: 0.85em;
+	line-height: 1;
+	color: var(--mako-ink);
+	text-shadow: 2px 2px 0 #000000;
+}
+
+.mako-chart-bar {
+	width: 100%;
+	max-width: 48px;
+	min-height: 6px;
+	border: 3px solid #bcc0cc;
+	border-bottom: 0;
+	box-shadow:
+		inset 2px 0 0 rgb(0 0 0 / 0.45),
+		inset -1px 0 0 rgb(255 255 255 / 0.25),
+		0 0 0 1px #0c0e18,
+		2px 0 0 rgb(0 0 0 / 0.7);
+	transition: height 260ms var(--mako-ease);
+}
+
+.mako-chart-fill--hp {
+	background: linear-gradient(to right, #284696 0%, #74b4ff 36%, #5290f4 70%, #243c84 100%);
+}
+
+.mako-chart-fill--mp {
+	background: linear-gradient(to right, #1e7054 0%, #7ef2b8 36%, #40cc90 70%, #185c44 100%);
+}
+
+.mako-chart-fill--exp {
+	background: linear-gradient(to right, #786058 0%, #ecd8ce 36%, #c8a898 70%, #685048 100%);
+}
+
+.mako-chart-fill--limit {
+	background: linear-gradient(to right, #863087 0%, #f2a8ee 38%, #c878cc 72%, #762878 100%);
+
+	&[data-full='true'] {
+		background-color: #e8a88c;
+		background-image: linear-gradient(
+			to right,
+			rgb(0 0 0 / 0.34) 0%,
+			rgb(255 255 255 / 0.42) 32%,
+			rgb(255 255 255 / 0.14) 60%,
+			rgb(0 0 0 / 0.34) 100%
+		);
+		animation: mako-limit-pulse 0.38s linear infinite;
+	}
+}
+
+.mako-chart-fill--atb {
+	background: linear-gradient(to right, #9c9452 0%, #ffffd4 36%, #ece29c 70%, #827a3e 100%);
+}
+
+.mako-chart-xaxis {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	gap: 14px;
+	padding: 0 10px;
+	border-left: 2px solid transparent;
+}
+
+.mako-chart-label {
+	color: var(--mako-ink);
+	text-align: center;
+	line-height: 0.95;
+}

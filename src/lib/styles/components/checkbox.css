@@ -1,0 +1,44 @@
+.mako-checkbox-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	cursor: pointer;
+	user-select: none;
+
+	&:has([data-disabled]) {
+		color: var(--mako-ink-muted);
+		cursor: not-allowed;
+	}
+}
+
+.mako-checkbox {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	background-color: transparent;
+	background-image: var(--mako-slot-single-url);
+	background-repeat: no-repeat;
+	background-size: 28px 28px;
+	image-rendering: pixelated;
+	cursor: inherit;
+	outline: none;
+
+	&:focus-visible {
+		outline: 1px solid var(--mako-ink-label);
+		outline-offset: 2px;
+	}
+}
+
+.mako-checkbox-indicator {
+	display: block;
+	width: 19px;
+	height: 19px;
+	background-image: var(--mako-orb-magic-url);
+	background-repeat: no-repeat;
+	background-size: contain;
+	image-rendering: pixelated;
+}

@@ -1,0 +1,29 @@
+.mako-textarea {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 96px;
+	padding: 4px 6px;
+	font-family: var(--mako-font);
+	font-size: var(--mako-font-size);
+	line-height: 1.15;
+	letter-spacing: 0.04em;
+	color: var(--mako-ink);
+	caret-color: var(--mako-ink);
+	text-shadow: var(--mako-text-shadow);
+	-webkit-font-smoothing: none;
+	background-color: transparent;
+	background-image: repeating-linear-gradient(to bottom, transparent 0 34px, #6462c4 34px 36px);
+	border: 0;
+	border-bottom: 2px solid #6462c4;
+	resize: vertical;
+	outline: none;
+
+	&::placeholder {
+		color: var(--mako-ink-muted);
+	}
+
+	&:focus {
+		border-bottom-color: #9e9cf8;
+		background-image: repeating-linear-gradient(to bottom, transparent 0 34px, #9e9cf8 34px 36px);
+	}
+}

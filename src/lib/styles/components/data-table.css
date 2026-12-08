@@ -1,0 +1,38 @@
+.mako-datatable {
+	display: grid;
+	gap: 0;
+	width: 100%;
+}
+
+.mako-datatable-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.mako-datatable-sort {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	font: inherit;
+	color: inherit;
+	text-shadow: inherit;
+	cursor: pointer;
+
+	&:hover {
+		color: var(--mako-ink);
+	}
+}
+
+.mako-datatable-footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}

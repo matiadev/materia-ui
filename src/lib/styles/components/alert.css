@@ -1,0 +1,23 @@
+.mako-alert {
+	display: grid;
+	gap: 4px;
+	padding: 10px 16px;
+}
+
+.mako-alert-title {
+	margin: 0;
+	font-weight: 400;
+	color: var(--mako-ink-label);
+}
+
+.mako-alert--warning .mako-alert-title {
+	color: var(--mako-ink-yellow);
+}
+
+.mako-alert--destructive .mako-alert-title {
+	color: var(--mako-ink-red);
+}
+
+.mako-alert-description {
+	margin: 0;
+}

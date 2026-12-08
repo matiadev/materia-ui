@@ -1,0 +1,28 @@
+.mako-hover-trigger {
+	color: var(--mako-ink-label);
+	text-decoration: underline;
+	text-decoration-color: #6462c4;
+	text-underline-offset: 4px;
+	cursor: pointer;
+
+	&:hover,
+	&:focus-visible {
+		color: var(--mako-ink);
+		outline: none;
+	}
+}
+
+.mako-hover-content {
+	z-index: 60;
+	min-width: 260px;
+	max-width: 360px;
+	padding: 12px 16px;
+	overflow: visible;
+	outline: none;
+	transition: opacity 100ms var(--mako-ease);
+
+	&[data-starting-style],
+	&[data-ending-style] {
+		opacity: 0;
+	}
+}

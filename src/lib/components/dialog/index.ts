@@ -1,0 +1,10 @@
+export { default as Dialog } from './dialog.svelte';
+export { default as DialogBox } from './dialog-box.svelte';
+export { default as DialogClose } from './dialog-close.svelte';
+export { default as DialogContent } from './dialog-content.svelte';
+export { default as DialogDescription } from './dialog-description.svelte';
+export { default as DialogTitle } from './dialog-title.svelte';
+export { default as DialogTrigger } from './dialog-trigger.svelte';
+export type { DialogProps } from './dialog.svelte';
+export type { DialogBoxProps } from './dialog-box.svelte';
+export type { DialogContentProps } from './dialog-content.svelte';

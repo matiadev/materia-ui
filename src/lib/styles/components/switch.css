@@ -1,0 +1,26 @@
+.mako-switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 18px;
+	background: transparent;
+	border: 0;
+	padding: 1px 4px;
+	font: inherit;
+	text-shadow: inherit;
+	cursor: pointer;
+	outline: none;
+
+	&[data-checked] .mako-switch-option--on,
+	&[data-unchecked] .mako-switch-option--off {
+		color: var(--mako-ink);
+	}
+
+	&:focus-visible {
+		outline: 1px solid var(--mako-ink-label);
+		outline-offset: 2px;
+	}
+}
+
+.mako-switch-option {
+	color: var(--mako-ink-muted);
+}

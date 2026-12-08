@@ -1,0 +1,6 @@
+.mako-field-label {
+	display: inline-block;
+	color: var(--mako-ink-label);
+	font-weight: 400;
+	margin-bottom: 4px;
+}

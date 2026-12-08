@@ -1,0 +1,46 @@
+.mako-drawer-backdrop {
+	position: fixed;
+	inset: 0;
+	background: rgb(0 0 0 / 0.62);
+	z-index: 45;
+}
+
+.mako-drawer-content {
+	z-index: 55;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 16px 20px;
+	overflow-y: auto;
+	outline: none;
+
+	&[data-side='right'],
+	&[data-side='left'] {
+		width: min(440px, 90vw);
+		height: 100%;
+	}
+
+	&[data-side='bottom'],
+	&[data-side='top'] {
+		width: 100%;
+		max-height: 60vh;
+	}
+}
+
+.mako-drawer-content--frameless {
+	background: transparent;
+	padding: 12px;
+	gap: 0;
+	overflow: visible;
+}
+
+.mako-drawer-title {
+	margin: 0;
+	font-size: 1em;
+	font-weight: 400;
+	color: var(--mako-ink-label);
+}
+
+.mako-drawer-desc {
+	margin: 0;
+}

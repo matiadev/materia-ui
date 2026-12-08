@@ -1,0 +1,61 @@
+.mako-radio-group {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+
+	&[data-orientation='horizontal'] {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 22px;
+	}
+}
+
+.mako-radio-label {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 1px 6px 1px 22px;
+	cursor: pointer;
+	user-select: none;
+	color: var(--mako-ink-muted);
+
+	&:has([data-checked]) {
+		color: var(--mako-ink);
+	}
+
+	&:has([data-disabled]) {
+		opacity: 0.55;
+		cursor: not-allowed;
+	}
+}
+
+.mako-radio {
+	position: absolute;
+	left: -18px;
+	top: 50%;
+	width: 38px;
+	height: 24px;
+	margin-top: -12px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	outline: none;
+	cursor: inherit;
+
+	&:focus-visible {
+		outline: 1px solid var(--mako-ink-label);
+		outline-offset: 2px;
+	}
+}
+
+.mako-radio-indicator {
+	display: block;
+	width: 38px;
+	height: 24px;
+	background-image: var(--mako-cursor-url);
+	background-repeat: no-repeat;
+	background-size: contain;
+	image-rendering: pixelated;
+	filter: drop-shadow(2px 3px 1px rgb(0 0 0 / 0.85));
+}

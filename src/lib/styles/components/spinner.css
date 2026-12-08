@@ -1,0 +1,37 @@
+@keyframes mako-spinner-step {
+	0%,
+	100% {
+		opacity: 0.25;
+		transform: translateY(0);
+	}
+	50% {
+		opacity: 1;
+		transform: translateY(-3px);
+	}
+}
+
+.mako-spinner {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.mako-spinner-dot {
+	width: 14px;
+	height: 14px;
+	background-image: var(--mako-orb-magic-url);
+	background-size: contain;
+	background-repeat: no-repeat;
+	image-rendering: pixelated;
+	animation: mako-spinner-step 0.9s steps(2, end) infinite;
+
+	&:nth-child(2) {
+		background-image: var(--mako-orb-support-url);
+		animation-delay: 0.2s;
+	}
+
+	&:nth-child(3) {
+		background-image: var(--mako-orb-summon-url);
+		animation-delay: 0.4s;
+	}
+}

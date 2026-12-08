@@ -1,0 +1,36 @@
+.mako-card {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.mako-card-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.mako-card-title {
+	margin: 0;
+	font-size: 1em;
+	font-weight: 400;
+	color: var(--mako-ink-label);
+}
+
+.mako-card-description {
+	margin: 0;
+	color: var(--mako-ink-muted);
+}
+
+.mako-card-content {
+	display: grid;
+	gap: 8px;
+}
+
+.mako-card-footer {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding-top: 6px;
+}

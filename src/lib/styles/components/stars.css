@@ -1,0 +1,12 @@
+.mako-stars {
+	display: inline-flex;
+	gap: 2px;
+	font-size: 18px;
+	line-height: 1;
+	text-shadow: 1.5px 1.5px 0 #000000;
+}
+
+.mako-star--empty {
+	opacity: 0.28;
+	filter: grayscale(0.5);
+}

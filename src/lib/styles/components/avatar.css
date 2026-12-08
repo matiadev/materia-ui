@@ -1,0 +1,39 @@
+.mako-avatar {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 78px;
+	height: 78px;
+	background: #0a0c18;
+	border: 0;
+	border-radius: 0;
+	box-shadow: 0 2px 6px rgb(0 0 0 / 0.85);
+	overflow: hidden;
+	flex-shrink: 0;
+}
+
+.mako-avatar--sm {
+	width: 48px;
+	height: 48px;
+}
+
+.mako-avatar--lg {
+	width: 104px;
+	height: 104px;
+}
+
+.mako-avatar-image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	image-rendering: pixelated;
+	display: block;
+}
+
+.mako-avatar-fallback {
+	font-family: var(--mako-font);
+	font-size: 1em;
+	color: var(--mako-ink-label);
+	text-shadow: var(--mako-text-shadow);
+}

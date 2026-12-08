@@ -1,0 +1,53 @@
+.mako-collapsible {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+}
+
+.mako-collapsible-trigger {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	width: 100%;
+	padding: 4px 8px 4px 20px;
+	background: transparent;
+	border: 0;
+	font: inherit;
+	color: var(--mako-ink);
+	text-shadow: inherit;
+	text-align: left;
+	cursor: pointer;
+	outline: none;
+
+	&::before {
+		content: '';
+		position: absolute;
+		left: -30px;
+		top: 50%;
+		width: 44px;
+		height: 28px;
+		margin-top: -13px;
+		background-image: var(--mako-cursor-url);
+		background-repeat: no-repeat;
+		background-size: contain;
+		image-rendering: pixelated;
+		filter: drop-shadow(2px 3px 1px rgb(0 0 0 / 0.85));
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	&:hover::before,
+	&:focus-visible::before {
+		opacity: 1;
+	}
+
+	&[data-open] .mako-accordion-caret {
+		transform: rotate(90deg);
+	}
+}
+
+.mako-collapsible-panel {
+	padding: 6px 10px 4px 20px;
+}

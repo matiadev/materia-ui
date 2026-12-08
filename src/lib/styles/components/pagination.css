@@ -1,0 +1,55 @@
+.mako-pagination-list {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mako-pagination-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-width: 34px;
+	height: 32px;
+	padding: 0 8px;
+	background: transparent;
+	border: 0;
+	font-family: var(--mako-font);
+	font-size: var(--mako-font-size);
+	line-height: 1;
+	color: var(--mako-ink-muted);
+	text-shadow: 2px 2px 0 #000000;
+	cursor: pointer;
+	outline: none;
+
+	&:hover:not(:disabled):not([data-disabled]),
+	&:focus-visible {
+		color: var(--mako-ink);
+	}
+
+	&[data-current] {
+		color: var(--mako-ink);
+		border-bottom: 3px solid var(--mako-ink-label);
+	}
+
+	&:disabled,
+	&[data-disabled] {
+		color: var(--mako-ink-muted);
+		opacity: 0.45;
+		cursor: not-allowed;
+	}
+}
+
+.mako-pagination-btn--step {
+	font-family: var(--mako-font);
+	font-size: var(--mako-font-size);
+	color: var(--mako-ink);
+}
+
+.mako-pagination-ellipsis {
+	padding: 0 4px;
+	color: var(--mako-ink-muted);
+}
