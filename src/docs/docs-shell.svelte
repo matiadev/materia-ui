@@ -40,7 +40,13 @@
 	import CodeBlock from './code-block.svelte';
 	import WindowColorDialog from './window-color-dialog.svelte';
 	import { DOCS, PACKAGE_NAME } from './registry.js';
-	import { STORAGE_KEY, THEME_PRESETS, loadSavedCorners, rgbToHex } from './theme.js';
+	import {
+		STORAGE_KEY,
+		THEME_PRESETS,
+		THEME_STORAGE_KEY,
+		loadSavedCorners,
+		rgbToHex
+	} from './theme.js';
 	import type { CornerColors } from './theme.js';
 
 	interface Props {
@@ -74,9 +80,6 @@
 	const entry = $derived(DOCS[activeIndex] ?? DOCS[0]);
 	const prevEntry = $derived(activeIndex > 0 ? DOCS[activeIndex - 1] : null);
 	const nextEntry = $derived(activeIndex < DOCS.length - 1 ? DOCS[activeIndex + 1] : null);
-	const themeLabel = $derived(
-		THEME_PRESETS.find((p) => p.id === theme)?.label ?? 'Custom Corners...'
-	);
 	const filteredDocs = $derived.by(() => {
 		const q = searchQuery.trim().toLowerCase();
 		if (!q) return DOCS;
@@ -94,12 +97,14 @@
 	$effect(() => {
 		const root = document.documentElement;
 		delete root.dataset.makoTheme;
+		root.dataset.docsTheme = theme;
 		root.style.setProperty('--mako-win-tl', rgbToHex(corners.tl));
 		root.style.setProperty('--mako-win-tr', rgbToHex(corners.tr));
 		root.style.setProperty('--mako-win-bl', rgbToHex(corners.bl));
 		root.style.setProperty('--mako-win-br', rgbToHex(corners.br));
 		try {
 			window.localStorage.setItem(STORAGE_KEY, JSON.stringify(corners));
+			window.localStorage.setItem(THEME_STORAGE_KEY, theme);
 		} catch {
 			return;
 		}
@@ -164,6 +169,13 @@
 </script>
 
 <svelte:window onkeydown={onWindowKeydown} />
+
+{#snippet themeLabels()}
+	{#each THEME_PRESETS as t (t.id)}
+		<span class="docs-theme-label" data-theme={t.id}>{t.label}</span>
+	{/each}
+	<span class="docs-theme-label" data-theme="custom">Custom Corners...</span>
+{/snippet}
 
 {#snippet themeOptions()}
 	{#each THEME_PRESETS as t (t.id)}
@@ -260,7 +272,7 @@
 					}}
 				>
 					<SelectTrigger aria-label="Window color theme" class="docs-theme-select">
-						<SelectValue>{themeLabel}</SelectValue>
+						<SelectValue>{@render themeLabels()}</SelectValue>
 					</SelectTrigger>
 					<SelectContent>
 						{@render themeOptions()}
@@ -467,7 +479,7 @@
 							}}
 						>
 							<SelectTrigger aria-label="Window color theme" class="docs-mobile-theme-select">
-								<SelectValue>{themeLabel}</SelectValue>
+								<SelectValue>{@render themeLabels()}</SelectValue>
 							</SelectTrigger>
 							<SelectContent>
 								{@render themeOptions()}

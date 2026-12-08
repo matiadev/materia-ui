@@ -9,6 +9,8 @@
 		<script>
 			try {
 				var raw = localStorage.getItem('materia-ui:window-corners');
+				var savedTheme = localStorage.getItem('materia-ui:window-theme');
+				document.documentElement.dataset.docsTheme = savedTheme || (raw ? 'custom' : 'classic');
 				if (raw) {
 					var c = JSON.parse(raw);
 					var hex = function (o) {

@@ -15,6 +15,7 @@ export interface ThemePreset {
 }
 
 export const STORAGE_KEY = 'materia-ui:window-corners';
+export const THEME_STORAGE_KEY = 'materia-ui:window-theme';
 
 export const THEME_PRESETS: readonly ThemePreset[] = [
 	{

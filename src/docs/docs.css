@@ -678,3 +678,18 @@ body {
 		padding: 0 12px;
 	}
 }
+
+.docs-theme-label {
+	display: none;
+}
+
+:root:not([data-docs-theme]) .docs-theme-label[data-theme='classic'],
+:root[data-docs-theme='classic'] .docs-theme-label[data-theme='classic'],
+:root[data-docs-theme='mako'] .docs-theme-label[data-theme='mako'],
+:root[data-docs-theme='crimson'] .docs-theme-label[data-theme='crimson'],
+:root[data-docs-theme='amethyst'] .docs-theme-label[data-theme='amethyst'],
+:root[data-docs-theme='midnight'] .docs-theme-label[data-theme='midnight'],
+:root[data-docs-theme='gold'] .docs-theme-label[data-theme='gold'],
+:root[data-docs-theme='custom'] .docs-theme-label[data-theme='custom'] {
+	display: inline;
+}
