@@ -10,8 +10,6 @@ A Svelte 5 port of [materia-ui](https://github.com/bruceblay/materia-ui), a UI c
 npm install @sveltecraft/materia-ui
 ```
 
-Requires Svelte 5.33 or later.
-
 ## Usage with SvelteKit
 
 Import the stylesheet once in your root layout and wrap the app in `SoundProvider` so components can play their menu sounds.
@@ -20,14 +18,14 @@ Import the stylesheet once in your root layout and wrap the app in `SoundProvide
 
 ```svelte
 <script lang="ts">
-	import '@sveltecraft/materia-ui/styles.css';
-	import { SoundProvider } from '@sveltecraft/materia-ui';
+  import '@sveltecraft/materia-ui/styles.css';
+  import { SoundProvider } from '@sveltecraft/materia-ui';
 
-	let { children } = $props();
+  let { children } = $props();
 </script>
 
 <SoundProvider defaultEnabled>
-	{@render children()}
+  {@render children()}
 </SoundProvider>
 ```
 
@@ -37,17 +35,17 @@ Then use the components in any page.
 
 ```svelte
 <script lang="ts">
-	import { Button, Command, CommandItem, Window } from '@sveltecraft/materia-ui';
+  import { Button, Command, CommandItem, Window } from '@sveltecraft/materia-ui';
 
-	let selected = $state<string | null>('item');
+  let selected = $state<string | null>('item');
 </script>
 
 <Window compact>
-	<Command aria-label="Main menu" bind:value={selected}>
-		<CommandItem value="item">Item</CommandItem>
-		<CommandItem value="magic">Magic</CommandItem>
-		<CommandItem value="materia">Materia</CommandItem>
-	</Command>
+  <Command aria-label="Main menu" bind:value={selected}>
+    <CommandItem value="item">Item</CommandItem>
+    <CommandItem value="magic">Magic</CommandItem>
+    <CommandItem value="materia">Materia</CommandItem>
+  </Command>
 </Window>
 
 <Button>New Game</Button>
